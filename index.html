@@ -28,7 +28,7 @@ button.primary{background:var(--mint);color:#06251c;border:0;border-radius:10px;
 <main>
 <section class="intro"><h1>Deine Finanzen.<br><span class="mint">Dein Überblick.</span></h1><p>Plane dein Budget, verfolge deine Ziele und simuliere deinen Vermögensaufbau.</p></section>
 <nav>
-<button class="active" data-tab="overview">Übersicht</button><button data-tab="budget">Budget</button><button data-tab="investment">ETF & Investment</button><button data-tab="goals">Sparziele</button>
+<button class="active" data-tab="overview">Übersicht</button><button data-tab="budget">Budget</button><button data-tab="investment">ETF & Investment</button><button data-tab="goals">Sparziele</button><button data-tab="compare">Fonds- & ETF-Vergleich</button>
 </nav>
 <section id="overview" class="tab">
 <div class="grid">
@@ -59,6 +59,23 @@ button.primary{background:var(--mint);color:#06251c;border:0;border-radius:10px;
 <div class="card span-6"><h2>Neues Sparziel</h2><p class="sub">Mach deine Pläne messbar.</p><div class="fields"><div class="field"><label>Name</label><input id="goalName" placeholder="z. B. Notgroschen"></div><div class="field"><label>Zielbetrag (€)</label><input id="goalTarget" type="number" min="1" placeholder="3000"></div><div class="field"><label>Bereits gespart (€)</label><input id="goalSaved" type="number" min="0" placeholder="500"></div></div><p style="margin:15px 0 0"><button class="primary" id="addGoal">Sparziel erstellen</button></p></div>
 <div class="card span-6"><h2>Deine Sparziele</h2><div id="goalList" class="list"></div></div>
 </div></section>
+
+<section id="compare" class="tab hidden"><div class="grid">
+<div class="card span-6"><h2>Investment hinzufügen</h2><p class="sub">Trage Fondsdaten manuell ein und vergleiche die rechnerischen Szenarien.</p>
+<div class="fields">
+<div class="field"><label>Name des Fonds / ETF</label><input id="productName" placeholder="z. B. MSCI World ETF"></div>
+<div class="field"><label>Art</label><select id="productType"><option>ETF</option><option>Aktiver Fonds</option><option>Mischfonds</option></select></div>
+<div class="field"><label>ISIN (optional)</label><input id="productIsin" placeholder="z. B. IE00..."></div>
+<div class="field"><label>Laufende Kosten / TER (%)</label><input id="productTer" type="number" min="0" max="10" step="0.01" placeholder="z. B. 0,20"></div>
+<div class="field"><label>Monatliche Sparrate (€)</label><input id="productMonthly" type="number" min="0" step="1" value="100"></div>
+<div class="field"><label>Angenommene Bruttorendite p. a. (%)</label><input id="productReturn" type="number" min="-50" max="50" step="0.1" value="6"></div>
+<div class="field"><label>Anlagedauer (Jahre)</label><input id="productYears" type="number" min="1" max="60" value="15"></div>
+</div><p style="margin:15px 0 0"><button class="primary" id="addProduct">Investment hinzufügen</button></p>
+<div class="note">Die Renditeannahme gibst du selbst ein. Die TER wird vereinfacht von der Bruttorendite abgezogen.</div></div>
+<div class="card span-6"><h2>Dein Vergleich</h2><p class="sub">Vergleiche die Modellwerte deiner eingetragenen Produkte.</p><div id="productList" class="list"></div></div>
+<div class="card span-12"><h2>Ergebnisübersicht</h2><p class="sub">Rechnerischer Endwert nach Abzug der angegebenen laufenden Kosten.</p><div id="compareResults" class="list"></div></div>
+</div></section>
+
 <p class="note">Hinweis: Deine Daten werden lokal in diesem Browser gespeichert. Die Investmentrechnung ist eine vereinfachte Simulation ohne Steuern, Gebühren, Inflation oder Kursschwankungen. Keine Anlageberatung.</p>
 </main>
 <script>
@@ -77,6 +94,29 @@ document.getElementById('calculate').onclick=calculate;
 ['start','monthly','rate','years'].forEach(id=>document.getElementById(id).addEventListener('input',calculate));
 function renderGoals(){document.getElementById('goalList').innerHTML=goals.map(g=>{let pct=Math.min(100,g.saved/g.target*100);return `<div class="item" style="display:block"><div class="row"><b>${g.name}</b><button class="ghost" data-goaldel="${g.id}">Entfernen</button></div><div class="row muted"><small>${eurFmt(g.saved)} von ${eurFmt(g.target)}</small><small>${pct.toFixed(0)} %</small></div><div class="progress"><i style="width:${pct}%"></i></div></div>`}).join('')||'<div class="empty">Noch keine Sparziele angelegt.</div>';document.querySelectorAll('[data-goaldel]').forEach(b=>b.onclick=()=>{goals=goals.filter(g=>g.id!==b.dataset.goaldel);save();renderGoals();});}
 document.getElementById('addGoal').onclick=()=>{let name=document.getElementById('goalName').value.trim(),target=Number(document.getElementById('goalTarget').value),saved=Number(document.getElementById('goalSaved').value)||0;if(!name||target<=0)return alert('Bitte gib einen Namen und einen gültigen Zielbetrag ein.');goals.push({id:String(Date.now()),name,target,saved});save();document.getElementById('goalName').value='';document.getElementById('goalTarget').value='';document.getElementById('goalSaved').value='';renderGoals();};
-renderTx();totals();renderGoals();calculate();window.addEventListener('resize',()=>{totals();calculate();});
+renderTx();totals();renderGoals();calculate();
+let products=load('fp4_products',[]);
+function productProjection(p){
+ const netRate=(p.returnRate-p.ter)/100, rm=Math.pow(1+netRate,1/12)-1, months=p.years*12;
+ let balance=0;
+ for(let i=0;i<months;i++) balance=balance*(1+rm)+p.monthly;
+ return {end:balance,paid:p.monthly*months,growth:balance-p.monthly*months,netRate};
+}
+function renderProducts(){
+ const list=document.getElementById('productList'), results=document.getElementById('compareResults');
+ list.innerHTML=products.map(p=>`<div class="item"><span><b>${p.name}</b><br><small class="muted">${p.type}${p.isin?' · '+p.isin:''} · TER ${p.ter.toLocaleString('de-DE')} %</small></span><button class="ghost" data-productdel="${p.id}">Entfernen</button></div>`).join('')||'<div class="empty">Noch keine Investments eingetragen.</div>';
+ results.innerHTML=products.map(p=>{let r=productProjection(p);return `<div class="item"><span><b>${p.name}</b><br><small class="muted">${p.monthly.toLocaleString('de-DE')} € monatlich · ${p.years} Jahre · angenommene Nettorendite ${r.netRate.toLocaleString('de-DE',{maximumFractionDigits:2})} % p. a.</small><br><small class="muted">Einzahlungen: ${eurFmt(r.paid)} · Wertzuwachs: ${eurFmt(r.growth)}</small></span><b class="positive">${eurFmt(r.end)}</b></div>`}).join('')||'<div class="empty">Füge mindestens ein Investment hinzu, um die Ergebnisse zu sehen.</div>';
+ document.querySelectorAll('[data-productdel]').forEach(b=>b.onclick=()=>{products=products.filter(p=>p.id!==b.dataset.productdel);localStorage.setItem('fp4_products',JSON.stringify(products));renderProducts();});
+}
+document.getElementById('addProduct').onclick=()=>{
+ const name=document.getElementById('productName').value.trim(),ter=Number(document.getElementById('productTer').value),monthly=Number(document.getElementById('productMonthly').value),returnRate=Number(document.getElementById('productReturn').value),years=Number(document.getElementById('productYears').value);
+ if(!name||!Number.isFinite(ter)||ter<0||ter>10||monthly<0||!Number.isFinite(returnRate)||years<1||years>60){alert('Bitte prüfe Name, TER, Sparrate, Rendite und Laufzeit.');return;}
+ products.push({id:String(Date.now()),name,type:document.getElementById('productType').value,isin:document.getElementById('productIsin').value.trim(),ter,monthly,returnRate,years});
+ localStorage.setItem('fp4_products',JSON.stringify(products));
+ ['productName','productIsin','productTer'].forEach(id=>document.getElementById(id).value='');
+ renderProducts();
+};
+renderProducts();
+window.addEventListener('resize',()=>{totals();calculate();});
 </script>
 </body></html>
