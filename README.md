@@ -1,24 +1,16 @@
-# FinanzPlaner
+# FinanzPlaner 2.0
 
-Ein modernes, responsives Open-Source-Tool zur privaten Spar- und Vermögensplanung.
-
-## Erste Version
-- Zinseszins- und Sparplanrechner
-- Visualisierung der Vermögensentwicklung
-- Vergleich von drei Renditeszenarien
-- Funktioniert lokal im Browser, ohne Installation oder Konto
+Ein responsives, lokales Finanz-Dashboard mit Budgetplaner, Investment-Simulation und Sparzielen.
 
 ## Start
-`index.html` herunterladen und im Browser öffnen.
+`index.html` im Browser öffnen. Es werden keine externen Bibliotheken benötigt.
 
-## Berechnungsmodell
-Monatliche Verzinsung mit nominalem Jahreszins / 12; Einzahlungen am Monatsende. Steuern, Gebühren, Inflation und Kursschwankungen werden nicht berücksichtigt. Die Ergebnisse sind Modellrechnungen, keine Prognosen.
+## Funktionen
+- Monatliche Einnahmen und Ausgaben erfassen
+- Cashflow und Sparquote anzeigen
+- Investment-Simulation mit Startkapital, Sparrate, Rendite und Laufzeit
+- Sparziele anlegen und Fortschritt aktualisieren
+- Eingaben lokal im Browser speichern (localStorage)
 
-## Datenschutz
-Eingaben werden ausschließlich lokal im Browser verarbeitet. Es werden keine Bank- oder Depotzugangsdaten abgefragt.
-
-## Hinweis
-Keine Anlage-, Steuer- oder Rechtsberatung. Keine Aufforderung zum Kauf oder Verkauf von Finanzinstrumenten.
-
-## Lizenz
-MIT License.
+## Hinweise
+Die Daten bleiben im verwendeten Browser auf dem jeweiligen Gerät. Beim Löschen der Browserdaten können sie verloren gehen. Die Investment-Simulation ist eine vereinfachte Modellrechnung und keine Anlageberatung. Sie berücksichtigt keine Steuern, Gebühren, Inflation oder tatsächlichen Marktschwankungen.
