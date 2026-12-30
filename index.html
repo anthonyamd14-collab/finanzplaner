@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="FinanzPlaner – Sparziele und Vermögensentwicklung einfach planen.">
+<title>FinanzPlaner — Dein Vermögen. Dein Plan.</title>
+<style>
+:root{--bg:#0b1020;--panel:#121a2d;--panel2:#172238;--line:#25324a;--muted:#91a0b8;--text:#f4f7fb;--mint:#68e0bd;--blue:#8ba8ff;--gold:#f3c879;--red:#ff8f9b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 75% -10%,#1b3150 0,transparent 35%),var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+.wrap{max-width:1180px;margin:auto;padding:28px 22px 60px}.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:32px}.brand{display:flex;gap:12px;align-items:center;font-weight:750;font-size:19px;letter-spacing:-.4px}.logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#68e0bd,#779bff);display:grid;place-items:center;color:#071321;font-weight:900}.tag{color:var(--muted);font-size:12px;border:1px solid var(--line);padding:7px 11px;border-radius:99px}
+h1{font-size:clamp(28px,4vw,42px);letter-spacing:-1.6px;line-height:1.12;margin:0 0 9px}.sub{color:var(--muted);margin:0 0 26px}.grid{display:grid;grid-template-columns:1.02fr 1.4fr;gap:18px}.card{background:linear-gradient(145deg,rgba(24,36,58,.96),rgba(17,25,43,.96));border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 14px 40px #0002}.card h2{font-size:16px;margin:0 0 18px;letter-spacing:-.2px}.field{margin:0 0 17px}.field label{display:flex;justify-content:space-between;color:#c5cfdf;font-size:13px;margin-bottom:8px}.field output{color:var(--mint);font-weight:700;font-variant-numeric:tabular-nums}input[type=number]{width:100%;background:#0d1526;border:1px solid #2a3953;color:var(--text);padding:12px 13px;border-radius:10px;font:inherit;outline:none}input:focus{border-color:var(--mint);box-shadow:0 0 0 3px #68e0bd20}.hint{font-size:11px;color:var(--muted);margin-top:5px}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}.metric{background:#0e1728;border:1px solid var(--line);border-radius:14px;padding:14px}.metric span{display:block;color:var(--muted);font-size:11px;margin-bottom:6px}.metric strong{font-size:clamp(16px,2vw,22px);letter-spacing:-.5px;font-variant-numeric:tabular-nums}.metric.primary{border-color:#397e70;background:linear-gradient(135deg,#12362f,#102438)}.metric.primary strong{color:var(--mint)}.chartbox{background:#0e1728;border:1px solid var(--line);border-radius:14px;padding:14px}.charthead{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin-bottom:10px}canvas{width:100%;height:220px;display:block}.legend{display:flex;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:11px;margin-top:8px}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}.scenarios{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}.scenario{background:#0e1728;border:1px solid var(--line);border-radius:12px;padding:12px}.scenario small{display:block;color:var(--muted);font-size:11px}.scenario b{display:block;margin-top:5px}.disclaimer{color:#8795aa;font-size:11px;margin:18px 2px 0}.footer{margin-top:24px;color:#718098;font-size:11px;text-align:center}
+@media(max-width:800px){.grid{grid-template-columns:1fr}.wrap{padding:20px 14px 40px}.metrics{grid-template-columns:1fr 1fr}.metric:last-child{grid-column:span 2}.top{margin-bottom:24px}.scenarios{grid-template-columns:1fr 1fr}}
+@media(max-width:420px){.metrics{grid-template-columns:1fr 1fr}.metric strong{font-size:16px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="brand"><div class="logo">F</div> FinanzPlaner</div><div class="tag">PRIVATE FINANCE · BETA 0.1</div></header>
+<h1>Dein Vermögen.<br><span style="color:var(--mint)">Dein Plan.</span></h1>
+<p class="sub">Plane deine Sparrate und entdecke, wie sich dein Geld langfristig entwickeln könnte.</p>
+<main class="grid">
+<section class="card">
+<h2>Deine Planung</h2>
+<div class="field"><label for="start">Startkapital <output id="startOut">5.000 €</output></label><input id="start" type="number" min="0" max="10000000" step="100" value="5000"></div>
+<div class="field"><label for="monthly">Monatliche Sparrate <output id="monthlyOut">250 €</output></label><input id="monthly" type="number" min="0" max="100000" step="10" value="250"></div>
+<div class="field"><label for="rate">Angenommene Rendite p. a. <output id="rateOut">5,0 %</output></label><input id="rate" type="number" min="-99" max="100" step="0.1" value="5"></div>
+<div class="field"><label for="years">Anlagezeitraum <output id="yearsOut">20 Jahre</output></label><input id="years" type="number" min="1" max="60" step="1" value="20"></div>
+<p class="hint">Passe die Werte an – die Berechnung aktualisiert sich automatisch.</p>
+</section>
+<section class="card">
+<h2>Deine Vermögensübersicht</h2>
+<div class="metrics">
+<div class="metric primary"><span>Voraussichtlicher Endwert</span><strong id="end">—</strong></div>
+<div class="metric"><span>Eigene Einzahlungen</span><strong id="paid">—</strong></div>
+<div class="metric"><span>Rechnerischer Wertzuwachs</span><strong id="gain">—</strong></div>
+</div>
+<div class="chartbox"><div class="charthead"><span>Vermögensentwicklung</span><span id="periodLabel">über 20 Jahre</span></div><canvas id="chart" aria-label="Diagramm zur Vermögensentwicklung"></canvas><div class="legend"><span><i class="dot" style="background:#68e0bd"></i>Gesamtwert</span><span><i class="dot" style="background:#8ba8ff"></i>Einzahlungen</span></div></div>
+<div class="scenarios" id="scenarios"></div>
+<p class="disclaimer">Modellrechnung, keine Prognose. Monatliche Verzinsung (Jahreszins / 12), Einzahlung am Monatsende. Steuern, Gebühren, Inflation und Marktschwankungen sind nicht berücksichtigt.</p>
+</section>
+</main>
+<p class="footer">FinanzPlaner · Kostenloses Open-Source-Projekt · Deine Eingaben bleiben in deinem Browser.</p>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const euro=n=>new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(n);
+function calculate(start,monthly,annual,years){let value=start,paid=start,points=[];const r=annual/100/12,total=years*12;for(let m=1;m<=total;m++){value*=1+r;value+=monthly;paid+=monthly;if(m%12===0||m===total)points.push({year:m/12,value,paid});}return{value,paid,gain:value-paid,points};}
+function draw(points){const c=$('chart'),rect=c.getBoundingClientRect(),dpr=window.devicePixelRatio||1;c.width=rect.width*dpr;c.height=220*dpr;const ctx=c.getContext('2d');ctx.scale(dpr,dpr);const w=rect.width,h=220,p={l:8,r:8,t:12,b:22},max=Math.max(1,...points.map(x=>x.value))*1.08;ctx.clearRect(0,0,w,h);for(let i=0;i<4;i++){let y=p.t+(h-p.t-p.b)*i/3;ctx.strokeStyle='#25324a';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(p.l,y);ctx.lineTo(w-p.r,y);ctx.stroke();}function line(key,color){ctx.beginPath();points.forEach((v,i)=>{let x=p.l+(w-p.l-p.r)*i/Math.max(1,points.length-1),y=h-p.b-(v[key]/max)*(h-p.t-p.b);i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.strokeStyle=color;ctx.lineWidth=2.5;ctx.lineJoin='round';ctx.stroke();}line('paid','#8ba8ff');line('value','#68e0bd');}
+function update(){let s=Math.max(0,Number($('start').value)||0),m=Math.max(0,Number($('monthly').value)||0),r=Math.max(-99,Math.min(100,Number($('rate').value)||0)),y=Math.max(1,Math.min(60,Number($('years').value)||1));$('startOut').textContent=euro(s);$('monthlyOut').textContent=euro(m);$('rateOut').textContent=r.toLocaleString('de-DE',{maximumFractionDigits:1})+' %';$('yearsOut').textContent=y+' Jahre';const result=calculate(s,m,r,y);$('end').textContent=euro(result.value);$('paid').textContent=euro(result.paid);$('gain').textContent=euro(result.gain);$('periodLabel').textContent='über '+y+' Jahre';draw(result.points);$('scenarios').innerHTML=[{rate:3,label:'Vorsichtig'},{rate:5,label:'Mittleres Szenario'},{rate:7,label:'Optimistisches Szenario'}].map(x=>`<div class="scenario"><small>${x.label} · ${x.rate}% p. a.</small><b>${euro(calculate(s,m,x.rate,y).value)}</b></div>`).join('');}
+['start','monthly','rate','years'].forEach(id=>$(id).addEventListener('input',update));window.addEventListener('resize',update);update();
+</script>
+</body></html>
