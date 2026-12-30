@@ -1,16 +1,16 @@
-# FinanzPlaner 2.0
+# FinanzPlaner 3.0
 
-Ein responsives, lokales Finanz-Dashboard mit Budgetplaner, Investment-Simulation und Sparzielen.
+Eine responsive Finanzplaner-Webseite ohne externe Abhängigkeiten.
 
-## Start
-`index.html` im Browser öffnen. Es werden keine externen Bibliotheken benötigt.
+## Enthalten
+- Übersicht über erfasste Einnahmen und Ausgaben
+- Budget mit Buchungen und Kategorien
+- ETF-/Investment-Simulation mit Startkapital, monatlicher Sparrate, angenommener Jahresrendite und Laufzeit
+- Sparziele mit Fortschrittsanzeige
+- Lokale Speicherung im Browser (localStorage)
 
-## Funktionen
-- Monatliche Einnahmen und Ausgaben erfassen
-- Cashflow und Sparquote anzeigen
-- Investment-Simulation mit Startkapital, Sparrate, Rendite und Laufzeit
-- Sparziele anlegen und Fortschritt aktualisieren
-- Eingaben lokal im Browser speichern (localStorage)
+## Veröffentlichung über GitHub Pages
+Die Datei `index.html` in deinem Repository durch diese Version ersetzen und die Änderung committen. GitHub Pages veröffentlicht die Änderung anschließend automatisch.
 
-## Hinweise
-Die Daten bleiben im verwendeten Browser auf dem jeweiligen Gerät. Beim Löschen der Browserdaten können sie verloren gehen. Die Investment-Simulation ist eine vereinfachte Modellrechnung und keine Anlageberatung. Sie berücksichtigt keine Steuern, Gebühren, Inflation oder tatsächlichen Marktschwankungen.
+## Hinweis
+Die Simulation ist vereinfacht und berücksichtigt keine Steuern, Gebühren, Inflation oder tatsächlichen Kursschwankungen. Keine Anlageberatung.
